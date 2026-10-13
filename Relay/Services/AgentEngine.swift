@@ -102,9 +102,7 @@ struct AgentEngine: Sendable {
                         )
                         // Loop: start a fresh turn with tool results in context.
                     }
-                    // Hit the step cap.
                     // Hit the step cap without reaching a final answer.
-                   // Hit the step cap without reaching a final answer.
                     continuation.yield(.stepLimitReached(maxSteps: maxSteps))
                     continuation.finish()
                 } catch is CancellationError {
