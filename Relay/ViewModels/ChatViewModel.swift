@@ -79,6 +79,9 @@ final class ChatViewModel {
                     }
                 case .completed:
                     break
+
+                case let .stepLimitReached(maxSteps):
+                    errorMessage = "Agent stopped after reaching the \(maxSteps)-step safety limit."
                 }
             }
         } catch {
