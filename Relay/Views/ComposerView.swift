@@ -23,7 +23,7 @@ struct ComposerView: View {
             Button(action: primaryAction) {
                 Image(systemName: isResponding ? "stop.circle.fill" : "arrow.up.circle.fill")
                     .font(.system(size: 30))
-                    .foregroundStyle(isResponding ? .red : .accentColor)
+                    .foregroundStyle(isResponding ? Color.red : Color.accentColor)
             }
             .disabled(!isResponding && draft.trimmingCharacters(in: .whitespaces).isEmpty)
         }
@@ -36,6 +36,7 @@ struct ComposerView: View {
     }
 
     private func submit() {
+        guard !isResponding else { return }
         let text = draft
         draft = ""
         onSend(text)

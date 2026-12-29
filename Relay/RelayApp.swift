@@ -6,6 +6,7 @@ import SwiftUI
 /// injected into the view tree. Provider selection (on-device vs. cloud) is
 /// resolved at launch so the rest of the app stays provider-agnostic.
 @main
+@MainActor
 struct RelayApp: App {
     @State private var viewModel: ChatViewModel
 

@@ -15,9 +15,9 @@ protocol AgentProvider: Sendable {
 }
 
 /// Provider-neutral conversation entry passed across the seam.
-struct ProviderMessage {
-    enum Role: String { case user, assistant }
-    enum Block: Equatable {
+struct ProviderMessage: Sendable {
+    enum Role: String, Sendable { case user, assistant }
+    enum Block: Equatable, Sendable {
         case text(String)
         case toolUse(id: String, name: String, inputJSON: String)
         case toolResult(toolUseID: String, content: String)
@@ -27,7 +27,7 @@ struct ProviderMessage {
 }
 
 /// Events emitted while a single turn streams.
-enum TurnEvent {
+enum TurnEvent: Sendable {
     /// A chunk of assistant text.
     case textDelta(String)
     /// The model finished requesting a tool (arguments fully accumulated).

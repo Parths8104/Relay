@@ -13,6 +13,7 @@ final class ChatViewModel {
     var errorMessage: String?
 
     private let engine: AgentEngine
+    private var activeID: UUID?
     private var streamTask: Task<Void, Never>?
 
     init(engine: AgentEngine) {
@@ -30,11 +31,13 @@ final class ChatViewModel {
         let assistantID = UUID()
         messages.append(ChatMessage(id: assistantID, role: .assistant, isStreaming: true))
 
+        activeID = assistantID
         isResponding = true
         errorMessage = nil
 
         let history = buildProviderHistory()
         streamTask = Task {
+            guard !Task.isCancelled else { return }
             await consume(engine.run(history: history), into: assistantID)
         }
     }
@@ -54,6 +57,7 @@ final class ChatViewModel {
     ) async {
         do {
             for try await event in stream {
+                guard !Task.isCancelled, activeID == assistantID else { return }
                 guard let idx = messages.firstIndex(where: { $0.id == assistantID })
                 else { continue }
                 switch event {
@@ -61,22 +65,10 @@ final class ChatViewModel {
                     messages[idx].text += chunk
                 case let .toolStarted(id, name, arguments):
                     messages[idx].toolCalls.append(
-                        ToolCallRecord(id: UUID(uuidString: id) ?? UUID(),
-                                       name: name, arguments: arguments)
+                        ToolCallRecord(id: id, name: name, arguments: arguments)
                     )
-                    // Map by name+args since tool-use IDs aren't always UUIDs.
-                    if let tIdx = messages[idx].toolCalls.firstIndex(
-                        where: { $0.name == name && $0.result == nil }) {
-                        messages[idx].toolCalls[tIdx] = ToolCallRecord(
-                            id: messages[idx].toolCalls[tIdx].id,
-                            name: name, arguments: arguments, result: nil)
-                    }
-                    _ = id
-                case let .toolFinished(_, result):
-                    if let tIdx = messages[idx].toolCalls.lastIndex(
-                        where: { $0.result == nil }) {
-                        messages[idx].toolCalls[tIdx].result = result
-                    }
+                case let .toolFinished(id, result):
+                    messages[idx].finishTool(id: id, result: result)
                 case .completed:
                     break
 
@@ -85,29 +77,35 @@ final class ChatViewModel {
                 }
             }
         } catch {
+            guard activeID == assistantID, !Task.isCancelled else { return }
             errorMessage = (error as? LocalizedError)?.errorDescription
                 ?? error.localizedDescription
         }
+        guard activeID == assistantID else { return }
         finishStreaming()
     }
 
     private func finishStreaming() {
         for i in messages.indices where messages[i].isStreaming {
             messages[i].isStreaming = false
+            for j in messages[i].toolCalls.indices where messages[i].toolCalls[j].result == nil {
+                messages[i].toolCalls[j].result = "Interrupted"
+            }
         }
         // Drop an empty assistant bubble if the request failed before any text.
         if let last = messages.last, last.role == .assistant,
            last.text.isEmpty, last.toolCalls.isEmpty {
             messages.removeLast()
         }
+        activeID = nil
+        streamTask = nil
         isResponding = false
     }
 
     /// Translate the UI transcript into provider-neutral history.
     private func buildProviderHistory() -> [ProviderMessage] {
         messages.compactMap { msg in
-            guard !(msg.role == .assistant && msg.text.isEmpty && msg.toolCalls.isEmpty)
-            else { return nil }
+            guard !msg.text.isEmpty else { return nil }
             return ProviderMessage(
                 role: msg.role == .user ? .user : .assistant,
                 blocks: [.text(msg.text)]

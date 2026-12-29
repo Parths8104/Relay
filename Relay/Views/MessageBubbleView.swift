@@ -21,7 +21,7 @@ struct MessageBubbleView: View {
                         .padding(.horizontal, 14)
                         .padding(.vertical, 10)
                         .background(bubbleColor, in: .rect(cornerRadius: 18))
-                        .foregroundStyle(message.role == .user ? .white : .primary)
+                        .foregroundStyle(message.role == .user ? Color.white : Color.primary)
                 }
             }
 

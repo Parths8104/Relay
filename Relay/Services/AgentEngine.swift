@@ -19,11 +19,11 @@ struct AgentEngine: Sendable {
     init(provider: AgentProvider, registry: ToolRegistry, maxSteps: Int = 6) {
         self.provider = provider
         self.registry = registry
-        self.maxSteps = maxSteps
+        self.maxSteps = max(0, maxSteps)
     }
 
     /// High-level events the view model renders.
-    enum Event {
+    enum Event: Sendable {
         case textDelta(String)
         case toolStarted(id: String, name: String, arguments: String)
         case toolFinished(id: String, result: String)
@@ -41,7 +41,10 @@ struct AgentEngine: Sendable {
                     for _ in 0..<maxSteps {
                         var assistantBlocks: [ProviderMessage.Block] = []
                         var pendingToolCalls: [(id: String, name: String, json: String)] = []
+                        try Task.checkCancellation()
                         var needsTools = false
+                        var ended = false
+                        var hasText = false
 
                         // ---- Stream one model turn ----
                         let stream = provider.streamTurn(
@@ -49,8 +52,11 @@ struct AgentEngine: Sendable {
                             tools: registry.tools
                         )
                         for try await event in stream {
+                            try Task.checkCancellation()
+                            guard !ended else { throw AgentError.decoding("Unexpected data after turn") }
                             switch event {
                             case let .textDelta(chunk):
+                                hasText = hasText || !chunk.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                                 continuation.yield(.textDelta(chunk))
                             case let .toolUse(id, name, json):
                                 pendingToolCalls.append((id, name, json))
@@ -58,12 +64,23 @@ struct AgentEngine: Sendable {
                                     .toolStarted(id: id, name: name, arguments: json)
                                 )
                             case let .turnEnded(needsToolResults, blocks):
+                                ended = true
                                 needsTools = needsToolResults
                                 assistantBlocks = blocks
                             }
                         }
 
-                        // Record the assistant turn in history.
+                        try Task.checkCancellation()
+                        let ids = pendingToolCalls.map { $0.id }
+                        let recorded = assistantBlocks.compactMap { block -> String? in
+                            if case let .toolUse(id, _, _) = block { return id }
+                            return nil
+                        }
+                        guard ended, (needsTools || hasText), needsTools == !ids.isEmpty, Set(ids).count == ids.count,
+                              ids == recorded, !ids.contains("") else {
+                            throw AgentError.decoding("Incomplete turn or mismatched tool requests")
+                        }
+
                         history.append(
                             ProviderMessage(role: .assistant, blocks: assistantBlocks)
                         )
@@ -82,6 +99,7 @@ struct AgentEngine: Sendable {
                         ) { group in
                             for call in pendingToolCalls {
                                 group.addTask {
+                                    try Task.checkCancellation()
                                     let output = await registry.execute(
                                         name: call.name,
                                         inputJSON: call.json
