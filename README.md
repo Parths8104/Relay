@@ -1,121 +1,25 @@
-<h1 align="center">🛰️ Relay</h1>
+# Relay
 
-<p align="center">
-  <strong>A native iOS AI agent built in SwiftUI.</strong><br>
-  Type in natural language → it streams a response, calls tools mid-reasoning,<br>
-  and shows its work — on-device-ready, vendor-agnostic, production-minded.
-</p>
+Relay is a SwiftUI chat client that streams model output and displays calls to a calculator and a local date/time tool. Its core is an asynchronous loop over provider events. The cloud provider sends conversation text and tool outputs to Anthropic.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Swift-5.9-orange?logo=swift&logoColor=white" alt="Swift">
-  <img src="https://img.shields.io/badge/SwiftUI-iOS%2017+-blue?logo=apple&logoColor=white" alt="SwiftUI">
-  <img src="https://img.shields.io/badge/concurrency-async%2Fawait-green" alt="Concurrency">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="License">
-</p>
+## Open the project
 
----
+1. Open `Relay.xcodeproj` on a Mac with Xcode and an iOS 17 or newer simulator. Choose the shared Relay scheme and an iPhone destination.
+2. Press Command-U to run the included XCTest suite. These tests use local tools and fixture providers. They need no account key.
+3. Run the app. In Settings, enter an Anthropic model ID available to your account and save a development API key. The model ID is stored in app preferences and the key in Keychain.
+4. Ask “What is 12 × (3 + 4), and what is today's date?” Check whether the calculator returns 84 and the time tool shows the simulator's local clock. Try Stop while a response streams.
 
-## ✨ What it does
+The project and Swift syntax were checked on Linux. Xcode compilation, XCTest results, Keychain behavior and live responses still require Apple hardware or the included macOS CI job.
 
-Relay is a conversational AI agent that runs as a native iOS app. You ask a
-question; it streams the answer token by token, and when an exact answer is
-needed it **calls a tool** (calculator, clock, …), shows that step inline, then
-keeps reasoning until it can reply.
+## Reading the source
 
-It was built to demonstrate one specific intersection: **on-device-first AI,
-delivered through a polished native interface, with production-grade engineering
-underneath.**
+- `Relay/Services/AnthropicProvider.swift` reassembles streamed text and fragmented tool arguments by content block index.
+- `Relay/Services/AgentEngine.swift` checks turn completion, executes tools concurrently and returns results by call ID. A six-turn limit bounds the loop.
+- `Relay/ViewModels/ChatViewModel.swift` owns UI state on the main actor. Each response has an active ID so late events from a cancelled task cannot close the next response.
+- `Relay/Tools/CalculatorTool.swift` parses signed decimal arithmetic with parentheses. Unsupported input returns an error.
 
-> **Example:** *"What's 18% of 240, and what's today's date?"*
-> → Relay calls `calculator`, calls `current_datetime`, then answers in one reply.
+## Scope
 
-<!--
-  📸 SCREENSHOT / DEMO GIF GOES HERE.
-  After you build and run the app, record a short clip of the agent streaming a
-  response and calling a tool inline, then drop it in:
+The default build uses the cloud provider. The optional `RELAY_LOCAL` adapter is text-only, requires a compatible Foundation Models SDK and still needs device validation. It is excluded from the default build. Conversation history is in memory. Subsequent user turns use the visible text, with structured tool blocks retained inside the active run only. This is a personal development app. Do not distribute a shared provider key.
 
-  <p align="center"><img src="docs/demo.gif" width="320" alt="Relay demo"></p>
-
-  A real GIF here is worth more than any paragraph — it proves the app runs.
--->
-
----
-
-## 🧠 Architecture
-
-<p align="center">
-  <img src="docs/architecture.png" width="760" alt="Relay architecture diagram">
-</p>
-
-The whole app is written against a single **`AgentProvider`** protocol — the
-vendor-neutral seam. That's what lets Apple's on-device Foundation Models and a
-cloud model be interchangeable (a one-line change in `RelayApp.swift`).
-
-- **`AgentEngine`** owns the loop — *plan → act → observe → repeat* — running
-  tools in parallel via a task group and stopping on a final answer or step cap.
-- **`AnthropicProvider`** parses Server-Sent Events live: text deltas surface
-  immediately, while tool-call arguments (which arrive as JSON fragments across
-  many events) are reassembled before the tool runs.
-- **`ChatViewModel`** is `@MainActor` + `@Observable`, so every UI mutation is
-  main-thread-safe by construction.
-
-Full design rationale and trade-offs in [`ARCHITECTURE.md`](ARCHITECTURE.md).
-
----
-
-## 🛠 Tech stack
-
-| Area | What |
-|------|------|
-| UI | SwiftUI, `@Observable`, `@MainActor` |
-| Concurrency | `async/await`, `AsyncThrowingStream`, `withThrowingTaskGroup` |
-| Networking | `URLSession.bytes` SSE streaming |
-| AI | Tool-calling agent loop · Anthropic Messages API · Apple FoundationModels (on-device) |
-| Security | API key stored in Keychain |
-| Testing | XCTest coverage on tools + registry |
-
----
-
-## 🚀 Run it
-
-1. Open Xcode 16+ and create a new **iOS App** named `Relay` (SwiftUI).
-2. Delete the generated `ContentView.swift`, then drag the files from `Relay/`
-   into the project, preserving the group structure.
-3. Add `RelayTests/` to the test target.
-4. Build and run, tap the gear icon, and paste an Anthropic API key (stored in
-   the Keychain).
-5. Try: **"What's 18% of 240, and what's today's date?"**
-
-> **On-device mode:** a `FoundationModelsProvider` is included behind
-> `#if canImport(FoundationModels)`. Build with the SDK that ships Apple's
-> on-device model, run on an Apple Intelligence-capable device, and switch the
-> provider line in `RelayApp.swift` — no API key required.
-
----
-
-## ➕ Adding a capability
-
-A new agent skill is one new file:
-
-```swift
-struct WeatherTool: AgentTool {
-    let name = "get_weather"
-    let description = "Get the current weather for a city."
-    var inputSchema: JSONSchema {
-        JSONSchema(properties: ["city": .init(type: "string",
-                   description: "City name")], required: ["city"])
-    }
-    func run(arguments: [String: JSONValue]) async throws -> String {
-        // call a weather API, return a string the model reads next turn
-    }
-}
-```
-
-Register it in `RelayApp.swift` — the model can use it immediately. No engine,
-view, or view-model changes.
-
----
-
-## 📄 License
-
-MIT — see [LICENSE](LICENSE).
+[Architecture](ARCHITECTURE.md) · [MIT license](LICENSE)

@@ -1,0 +1,490 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 56;
+  objects = {
+    018F4A8571FA1AE9FCC31D82 = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Services/AgentProvider.swift";
+      sourceTree = "<group>";
+    };
+    021E269A89C494E067D38792 = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = RelayApp.swift;
+      sourceTree = "<group>";
+    };
+    08EF76C3CDD468593AE1112B = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Tools/DateTimeTool.swift";
+      sourceTree = "<group>";
+    };
+    0A074F8971C19DC1EBC8B29C = {
+      fileRef = AE10D705CBC3C8624A0E007E;
+      isa = PBXBuildFile;
+    };
+    0C08F32794C19F56CCDE4523 = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Views/ComposerView.swift";
+      sourceTree = "<group>";
+    };
+    1241936D4DD3AAD68FE7BFBD = {
+      containerPortal = 4813494D137E1631BBA301D5;
+      isa = PBXContainerItemProxy;
+      proxyType = 1;
+      remoteGlobalIDString = C226B0485361A7D12F677DE5;
+      remoteInfo = Relay;
+    };
+    128B0A0ADA8FD0AFE4C1F7DF = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Views/ChatView.swift";
+      sourceTree = "<group>";
+    };
+    14A60DAADFA335F325C35ECC = {
+      buildConfigurationList = C69C04141F008769AD40C7C9;
+      buildPhases = (
+        F8FBCB69D3FDFFB0147F3DCC,
+        A4C899006CF68C21EB099A8B,
+        78946331E3D904D06CC6C9B0
+      );
+      buildRules = ();
+      dependencies = (
+        8CE3E71EF8635D2BF27913BB
+      );
+      isa = PBXNativeTarget;
+      name = RelayTests;
+      productName = RelayTests;
+      productReference = 4BED9378D00B747E5CF14E35;
+      productType = "com.apple.product-type.bundle.unit-test";
+    };
+    170D7789557D4D5F8FC29280 = {
+      fileRef = 41D4E0FBDFD2FEB0A084537C;
+      isa = PBXBuildFile;
+    };
+    180572C266A812886CE1A4D4 = {
+      fileRef = 128B0A0ADA8FD0AFE4C1F7DF;
+      isa = PBXBuildFile;
+    };
+    2945F40BB651B96E1CD52ADE = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "ViewModels/ChatViewModel.swift";
+      sourceTree = "<group>";
+    };
+    2BC322FD68869D5AF05E8066 = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Models/AgentTool.swift";
+      sourceTree = "<group>";
+    };
+    30CC6A1D3E62E73B2E0995EF = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Services/ToolRegistry.swift";
+      sourceTree = "<group>";
+    };
+    322D5E804ED0CC6B4574CE05 = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Models/ChatMessage.swift";
+      sourceTree = "<group>";
+    };
+    3ADA0CCBF8BDF09FA2F08251 = {
+      fileRef = 0C08F32794C19F56CCDE4523;
+      isa = PBXBuildFile;
+    };
+    3E2B518404F3F32961E51A4B = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Services/AnthropicProvider.swift";
+      sourceTree = "<group>";
+    };
+    403F054255FB4173D5BB238E = {
+      children = (
+        EDD8CD6AE3ACEFB6280EB9FE,
+        4BED9378D00B747E5CF14E35
+      );
+      isa = PBXGroup;
+      name = Products;
+      sourceTree = "<group>";
+    };
+    41D4E0FBDFD2FEB0A084537C = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Views/MessageBubbleView.swift";
+      sourceTree = "<group>";
+    };
+    4754ED18DB0878796D7CCFA1 = {
+      buildSettings = {
+        BUNDLE_LOADER = "$(TEST_HOST)";
+        CODE_SIGN_STYLE = Automatic;
+        CURRENT_PROJECT_VERSION = "1";
+        GENERATE_INFOPLIST_FILE = YES;
+        MARKETING_VERSION = "1.0";
+        PRODUCT_BUNDLE_IDENTIFIER = com.parthsojitra.RelayTests;
+        PRODUCT_NAME = "$(TARGET_NAME)";
+        SWIFT_COMPILATION_MODE = wholemodule;
+        SWIFT_OPTIMIZATION_LEVEL = "-O";
+        TARGETED_DEVICE_FAMILY = "1,2";
+        TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Relay.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Relay";
+      };
+      isa = XCBuildConfiguration;
+      name = Release;
+    };
+    4813494D137E1631BBA301D5 = {
+      attributes = {
+        BuildIndependentTargetsInParallel = YES;
+        TargetAttributes = {
+          14A60DAADFA335F325C35ECC = {
+            TestTargetID = C226B0485361A7D12F677DE5;
+          };
+        };
+      };
+      buildConfigurationList = B7840D7C26101458D0E934D1;
+      compatibilityVersion = "Xcode 14.0";
+      developmentRegion = en;
+      hasScannedForEncodings = 0;
+      isa = PBXProject;
+      knownRegions = (
+        en,
+        Base
+      );
+      mainGroup = AD936FCBED631FA67E05C3EA;
+      productRefGroup = 403F054255FB4173D5BB238E;
+      projectDirPath = "";
+      projectRoot = "";
+      targets = (
+        C226B0485361A7D12F677DE5,
+        14A60DAADFA335F325C35ECC
+      );
+    };
+    49824B0343F54ED204CA9FD2 = {
+      buildActionMask = 2147483647;
+      files = (
+        5F0ABFCFD639E7F1651C1535,
+        FF5707BE4BD9E2047697816E,
+        960D3B8BE490E790A4D638EF,
+        75B5DE45A3DD612C0E8B6E09,
+        9BD6A4870758CE0671265825,
+        70CD5DC0525E19195A796A5C,
+        4B648D73E3F559F4930D0327,
+        0A074F8971C19DC1EBC8B29C,
+        62EEEA7132EAE7A3D2478B93,
+        E765FF0946ADBDE762DDACDE,
+        9AFBA377248C2A2CF49D90EC,
+        875D2BFE3C2BC46E62C66CA9,
+        180572C266A812886CE1A4D4,
+        3ADA0CCBF8BDF09FA2F08251,
+        170D7789557D4D5F8FC29280,
+        8A113C2E196216AA86C9A8D4
+      );
+      isa = PBXSourcesBuildPhase;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    4B648D73E3F559F4930D0327 = {
+      fileRef = CB17CB46D7FAF3532690783F;
+      isa = PBXBuildFile;
+    };
+    4BED9378D00B747E5CF14E35 = {
+      explicitFileType = wrapper.cfbundle;
+      includeInIndex = 0;
+      isa = PBXFileReference;
+      path = RelayTests.xctest;
+      sourceTree = BUILT_PRODUCTS_DIR;
+    };
+    4E186AC0EBED83F1F5D6A1A8 = {
+      children = (
+        2BC322FD68869D5AF05E8066,
+        322D5E804ED0CC6B4574CE05,
+        021E269A89C494E067D38792,
+        D3CA6C05175F6BD13F1DF10B,
+        018F4A8571FA1AE9FCC31D82,
+        3E2B518404F3F32961E51A4B,
+        CB17CB46D7FAF3532690783F,
+        AE10D705CBC3C8624A0E007E,
+        30CC6A1D3E62E73B2E0995EF,
+        C2FB9AAAA19C52224E2360FD,
+        08EF76C3CDD468593AE1112B,
+        2945F40BB651B96E1CD52ADE,
+        128B0A0ADA8FD0AFE4C1F7DF,
+        0C08F32794C19F56CCDE4523,
+        41D4E0FBDFD2FEB0A084537C,
+        77DAED3F6522053A9FA39443
+      );
+      isa = PBXGroup;
+      path = Relay;
+      sourceTree = "<group>";
+    };
+    4FAA962E76953408F628844F = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = RelayTests.swift;
+      sourceTree = "<group>";
+    };
+    52587A755E2C893BF55453C5 = {
+      buildSettings = {
+        CODE_SIGN_STYLE = Automatic;
+        CURRENT_PROJECT_VERSION = "1";
+        GENERATE_INFOPLIST_FILE = YES;
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+        MARKETING_VERSION = "1.0";
+        PRODUCT_BUNDLE_IDENTIFIER = com.parthsojitra.Relay;
+        PRODUCT_NAME = "$(TARGET_NAME)";
+        SWIFT_COMPILATION_MODE = wholemodule;
+        SWIFT_OPTIMIZATION_LEVEL = "-O";
+        TARGETED_DEVICE_FAMILY = "1,2";
+      };
+      isa = XCBuildConfiguration;
+      name = Release;
+    };
+    54530340C0835E9FF3377011 = {
+      buildSettings = {
+        CLANG_ENABLE_MODULES = YES;
+        IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+        SDKROOT = iphoneos;
+        SWIFT_COMPILATION_MODE = wholemodule;
+        SWIFT_OPTIMIZATION_LEVEL = "-O";
+        SWIFT_VERSION = "5.0";
+      };
+      isa = XCBuildConfiguration;
+      name = Release;
+    };
+    5F0ABFCFD639E7F1651C1535 = {
+      fileRef = 2BC322FD68869D5AF05E8066;
+      isa = PBXBuildFile;
+    };
+    62EEEA7132EAE7A3D2478B93 = {
+      fileRef = 30CC6A1D3E62E73B2E0995EF;
+      isa = PBXBuildFile;
+    };
+    6FB574CA3DA1009952D5945F = {
+      children = (
+        4FAA962E76953408F628844F
+      );
+      isa = PBXGroup;
+      path = RelayTests;
+      sourceTree = "<group>";
+    };
+    70CD5DC0525E19195A796A5C = {
+      fileRef = 3E2B518404F3F32961E51A4B;
+      isa = PBXBuildFile;
+    };
+    741B5411F037502186EF9D60 = {
+      buildSettings = {
+        CLANG_ENABLE_MODULES = YES;
+        ENABLE_TESTABILITY = YES;
+        IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+        SDKROOT = iphoneos;
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+        SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+        SWIFT_VERSION = "5.0";
+      };
+      isa = XCBuildConfiguration;
+      name = Debug;
+    };
+    75B5DE45A3DD612C0E8B6E09 = {
+      fileRef = D3CA6C05175F6BD13F1DF10B;
+      isa = PBXBuildFile;
+    };
+    77DAED3F6522053A9FA39443 = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Views/SettingsView.swift";
+      sourceTree = "<group>";
+    };
+    78946331E3D904D06CC6C9B0 = {
+      buildActionMask = 2147483647;
+      files = ();
+      isa = PBXResourcesBuildPhase;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    8527132503998692DE937BEF = {
+      buildConfigurations = (
+        E3CC802E2120A6D069C7D3AB,
+        52587A755E2C893BF55453C5
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+      isa = XCConfigurationList;
+    };
+    875D2BFE3C2BC46E62C66CA9 = {
+      fileRef = 2945F40BB651B96E1CD52ADE;
+      isa = PBXBuildFile;
+    };
+    8A113C2E196216AA86C9A8D4 = {
+      fileRef = 77DAED3F6522053A9FA39443;
+      isa = PBXBuildFile;
+    };
+    8CE3E71EF8635D2BF27913BB = {
+      isa = PBXTargetDependency;
+      target = C226B0485361A7D12F677DE5;
+      targetProxy = 1241936D4DD3AAD68FE7BFBD;
+    };
+    960D3B8BE490E790A4D638EF = {
+      fileRef = 021E269A89C494E067D38792;
+      isa = PBXBuildFile;
+    };
+    9AFBA377248C2A2CF49D90EC = {
+      fileRef = 08EF76C3CDD468593AE1112B;
+      isa = PBXBuildFile;
+    };
+    9BD6A4870758CE0671265825 = {
+      fileRef = 018F4A8571FA1AE9FCC31D82;
+      isa = PBXBuildFile;
+    };
+    9C814E98DCF7F5663A2B4EBA = {
+      fileRef = 4FAA962E76953408F628844F;
+      isa = PBXBuildFile;
+    };
+    A4C899006CF68C21EB099A8B = {
+      buildActionMask = 2147483647;
+      files = ();
+      isa = PBXFrameworksBuildPhase;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    ACCA0C048456CE5EFF7AFECB = {
+      buildSettings = {
+        BUNDLE_LOADER = "$(TEST_HOST)";
+        CODE_SIGN_STYLE = Automatic;
+        CURRENT_PROJECT_VERSION = "1";
+        ENABLE_TESTABILITY = YES;
+        GENERATE_INFOPLIST_FILE = YES;
+        MARKETING_VERSION = "1.0";
+        PRODUCT_BUNDLE_IDENTIFIER = com.parthsojitra.RelayTests;
+        PRODUCT_NAME = "$(TARGET_NAME)";
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+        SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+        TARGETED_DEVICE_FAMILY = "1,2";
+        TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Relay.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Relay";
+      };
+      isa = XCBuildConfiguration;
+      name = Debug;
+    };
+    AD936FCBED631FA67E05C3EA = {
+      children = (
+        4E186AC0EBED83F1F5D6A1A8,
+        6FB574CA3DA1009952D5945F,
+        403F054255FB4173D5BB238E
+      );
+      isa = PBXGroup;
+      sourceTree = "<group>";
+    };
+    AE10D705CBC3C8624A0E007E = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Services/KeychainStore.swift";
+      sourceTree = "<group>";
+    };
+    B7840D7C26101458D0E934D1 = {
+      buildConfigurations = (
+        741B5411F037502186EF9D60,
+        54530340C0835E9FF3377011
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+      isa = XCConfigurationList;
+    };
+    C226B0485361A7D12F677DE5 = {
+      buildConfigurationList = 8527132503998692DE937BEF;
+      buildPhases = (
+        49824B0343F54ED204CA9FD2,
+        E85F4759A72A25693E075931,
+        E3F1EE8C86DAA3CB7B5CC2D6
+      );
+      buildRules = ();
+      dependencies = ();
+      isa = PBXNativeTarget;
+      name = Relay;
+      productName = Relay;
+      productReference = EDD8CD6AE3ACEFB6280EB9FE;
+      productType = "com.apple.product-type.application";
+    };
+    C2FB9AAAA19C52224E2360FD = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Tools/CalculatorTool.swift";
+      sourceTree = "<group>";
+    };
+    C69C04141F008769AD40C7C9 = {
+      buildConfigurations = (
+        ACCA0C048456CE5EFF7AFECB,
+        4754ED18DB0878796D7CCFA1
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+      isa = XCConfigurationList;
+    };
+    CB17CB46D7FAF3532690783F = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Services/FoundationModelsProvider.swift";
+      sourceTree = "<group>";
+    };
+    D3CA6C05175F6BD13F1DF10B = {
+      isa = PBXFileReference;
+      lastKnownFileType = sourcecode.swift;
+      path = "Services/AgentEngine.swift";
+      sourceTree = "<group>";
+    };
+    E3CC802E2120A6D069C7D3AB = {
+      buildSettings = {
+        CODE_SIGN_STYLE = Automatic;
+        CURRENT_PROJECT_VERSION = "1";
+        ENABLE_TESTABILITY = YES;
+        GENERATE_INFOPLIST_FILE = YES;
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+        MARKETING_VERSION = "1.0";
+        PRODUCT_BUNDLE_IDENTIFIER = com.parthsojitra.Relay;
+        PRODUCT_NAME = "$(TARGET_NAME)";
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+        SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+        TARGETED_DEVICE_FAMILY = "1,2";
+      };
+      isa = XCBuildConfiguration;
+      name = Debug;
+    };
+    E3F1EE8C86DAA3CB7B5CC2D6 = {
+      buildActionMask = 2147483647;
+      files = ();
+      isa = PBXResourcesBuildPhase;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    E765FF0946ADBDE762DDACDE = {
+      fileRef = C2FB9AAAA19C52224E2360FD;
+      isa = PBXBuildFile;
+    };
+    E85F4759A72A25693E075931 = {
+      buildActionMask = 2147483647;
+      files = ();
+      isa = PBXFrameworksBuildPhase;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    EDD8CD6AE3ACEFB6280EB9FE = {
+      explicitFileType = wrapper.application;
+      includeInIndex = 0;
+      isa = PBXFileReference;
+      path = Relay.app;
+      sourceTree = BUILT_PRODUCTS_DIR;
+    };
+    F8FBCB69D3FDFFB0147F3DCC = {
+      buildActionMask = 2147483647;
+      files = (
+        9C814E98DCF7F5663A2B4EBA
+      );
+      isa = PBXSourcesBuildPhase;
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    FF5707BE4BD9E2047697816E = {
+      fileRef = 322D5E804ED0CC6B4574CE05;
+      isa = PBXBuildFile;
+    };
+  };
+  rootObject = 4813494D137E1631BBA301D5;
+}

@@ -1,14 +1,11 @@
 import Foundation
 
-/// An `AgentProvider` backed by the Anthropic Messages API with streaming and
-/// tool use. This is the cloud path — it runs on any device and any iOS version.
-///
-/// The interesting work here is parsing Server-Sent Events: text arrives token
-/// by token, and tool-call arguments arrive as fragments of JSON spread across
-/// many events that must be reassembled before the tool can run.
+/// Streams text and reassembles tool input fragments by content block index.
 struct AnthropicProvider: AgentProvider {
     let keyStore: KeychainStore
-    var model: String = "claude-sonnet-4-20250514"
+    var model: String {
+        UserDefaults.standard.string(forKey: "relay.model") ?? ""
+    }
     var maxTokens: Int = 1024
     var systemPrompt: String = """
         You are Relay, a concise on-device-style assistant. Prefer calling a tool \
@@ -24,6 +21,9 @@ struct AnthropicProvider: AgentProvider {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
+                    guard !model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                        throw AgentError.decoding("Enter a model ID in Settings.")
+                    }
                     guard let apiKey = keyStore.read(), !apiKey.isEmpty else {
                         throw AgentError.missingAPIKey
                     }
@@ -48,15 +48,21 @@ struct AnthropicProvider: AgentProvider {
                     var toolJSON: [Int: String] = [:]            // index -> partial JSON
                     var textBlocks: [Int: String] = [:]
                     var stopReason: String?
+                    var ended = false
 
                     for try await line in bytes.lines {
+                        try Task.checkCancellation()
                         guard line.hasPrefix("data: ") else { continue }
                         let payload = String(line.dropFirst(6))
                         guard let data = payload.data(using: .utf8),
                               let event = try? JSONDecoder().decode(SSEEvent.self, from: data)
-                        else { continue }
+                        else { throw AgentError.decoding("Malformed event") }
 
                         switch event.type {
+                        case "message_stop":
+                            ended = true
+                        case "error":
+                            throw AgentError.decoding("Provider stream reported an error")
                         case "content_block_start":
                             if let idx = event.index, let block = event.content_block {
                                 blockTypes[idx] = block.type
@@ -83,7 +89,7 @@ struct AnthropicProvider: AgentProvider {
                                 continuation.yield(.toolUse(
                                     id: toolIDs[idx] ?? "",
                                     name: toolNames[idx] ?? "",
-                                    inputJSON: toolJSON[idx] ?? "{}"
+                                    inputJSON: (toolJSON[idx] ?? "").isEmpty ? "{}" : (toolJSON[idx] ?? "{}")
                                 ))
                             }
                         case "message_delta":
@@ -91,6 +97,11 @@ struct AnthropicProvider: AgentProvider {
                         default:
                             break
                         }
+                    }
+
+                    try Task.checkCancellation()
+                    guard ended, stopReason == "end_turn" || stopReason == "tool_use" || stopReason == "stop_sequence" else {
+                        throw AgentError.decoding("Incomplete provider stream")
                     }
 
                     // Reassemble the assistant turn's content blocks in order.
@@ -103,7 +114,7 @@ struct AnthropicProvider: AgentProvider {
                             assistantBlocks.append(.toolUse(
                                 id: toolIDs[idx] ?? "",
                                 name: toolNames[idx] ?? "",
-                                inputJSON: toolJSON[idx] ?? "{}"
+                                inputJSON: (toolJSON[idx] ?? "").isEmpty ? "{}" : (toolJSON[idx] ?? "{}")
                             ))
                         default:
                             break

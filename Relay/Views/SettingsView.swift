@@ -6,20 +6,26 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var apiKey = ""
     @State private var saved = false
+    @State private var saveFailed = false
+    @AppStorage("relay.model") private var model = ""
 
     private let keyStore = KeychainStore(service: "ai.relay.apikey")
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Anthropic API Key") {
+                Section("Cloud provider") {
+                    TextField("Anthropic model ID", text: $model)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
                     SecureField("sk-ant-…", text: $apiKey)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     Button("Save") {
-                        keyStore.save(apiKey.trimmingCharacters(in: .whitespaces))
-                        saved = true
+                        saved = keyStore.save(apiKey.trimmingCharacters(in: .whitespacesAndNewlines))
+                        saveFailed = !saved
                     }
+                    if saveFailed { Text("Keychain update failed. Check your key.") }
                     if saved {
                         Label("Saved to Keychain", systemImage: "checkmark.circle.fill")
                             .foregroundStyle(.green)
@@ -27,15 +33,12 @@ struct SettingsView: View {
                     }
                 }
 
-                Section("On-device model") {
-                    Text("""
-                        Relay is built against a provider protocol. To run fully \
-                        on-device with Apple Intelligence, build with the \
-                        FoundationModels SDK and switch the provider in RelayApp.swift. \
-                        No key required in that mode.
-                        """)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                Section("Data use") {
+                    Text("The cloud model receives conversation text and tool outputs. Use a personal development key only.")
+                    Button("Remove key", role: .destructive) {
+                        saveFailed = !keyStore.clear()
+                        if !saveFailed { apiKey = ""; saved = false }
+                    }
                 }
             }
             .navigationTitle("Settings")

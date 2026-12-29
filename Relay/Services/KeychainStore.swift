@@ -7,19 +7,22 @@ import Security
 struct KeychainStore: Sendable {
     let service: String
 
-    func save(_ value: String) {
-        let data = Data(value.utf8)
-        // Remove any existing item first to keep this idempotent.
+    func save(_ value: String) -> Bool {
+        guard !value.isEmpty else { return false }
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service
         ]
-        SecItemDelete(query as CFDictionary)
-
-        var attributes = query
-        attributes[kSecValueData as String] = data
-        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-        SecItemAdd(attributes as CFDictionary, nil)
+        let changes: [String: Any] = [
+            kSecValueData as String: Data(value.utf8),
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        ]
+        let status = SecItemUpdate(query as CFDictionary, changes as CFDictionary)
+        if status == errSecItemNotFound {
+            let item = query.merging(changes) { _, new in new }
+            return SecItemAdd(item as CFDictionary, nil) == errSecSuccess
+        }
+        return status == errSecSuccess
     }
 
     func read() -> String? {
@@ -35,11 +38,12 @@ struct KeychainStore: Sendable {
         return String(data: data, encoding: .utf8)
     }
 
-    func clear() {
+    func clear() -> Bool {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service
         ]
-        SecItemDelete(query as CFDictionary)
+        let status = SecItemDelete(query as CFDictionary)
+        return status == errSecSuccess || status == errSecItemNotFound
     }
 }

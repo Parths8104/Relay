@@ -18,6 +18,12 @@ struct ChatMessage: Identifiable, Equatable {
     /// True while tokens are still streaming into this message.
     var isStreaming: Bool
 
+    mutating func finishTool(id: String, result: String) {
+        if let index = toolCalls.firstIndex(where: { $0.id == id }) {
+            toolCalls[index].result = result
+        }
+    }
+
     init(
         id: UUID = UUID(),
         role: Role,
@@ -36,12 +42,12 @@ struct ChatMessage: Identifiable, Equatable {
 /// A record of one tool call, shown inline in the transcript. Lets the user
 /// watch the agent reason in multiple steps rather than seeing a black box.
 struct ToolCallRecord: Identifiable, Equatable {
-    let id: UUID
+    let id: String
     let name: String
     let arguments: String
     var result: String?
 
-    init(id: UUID = UUID(), name: String, arguments: String, result: String? = nil) {
+    init(id: String, name: String, arguments: String, result: String? = nil) {
         self.id = id
         self.name = name
         self.arguments = arguments
